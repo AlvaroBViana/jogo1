@@ -1,77 +1,73 @@
 /* ALGORITMO:
 1. Criar um arquivo HTML com a estrutura pedida;
 2. Criar o jogo com as seguintes condições:
-    A. Desenvolver a função de escolha aleatória da máquina.
-    B. Criar entrada relacionada ao input para o jogador
+    A. Desenvolver a função de escolha aleatória da máquina. (X)
+    B. Criar entrada relacionada ao input para o jogador (X)
     C. Criar o número tentativas e manipular o número delas.
-        I - Criar a função das tentativas
-        II - Pegar as tentativas
-        III - Manipular as tentativas, reduzindo seu número (não foi através das funções, mas pela est. de repetição)
-    D. Desenvolver o laço de repetição para decrementar as tentativas.
-    E. Habilitar a mensagem a ser exibida, de acordo com a vitória ou a derrota.
+        I - Criar a função das tentativas (X)
+        II - Pegar as tentativas (X)
+        III -  Desenvolver o laço de repetição para decrementar as tentativas.
+
+    D. Habilitar a mensagem a ser exibida, de acordo com a vitória ou a derrota. (X)
 */
 
 
-/* FUNÇÃO QUE PEGA OS IDS DOS ELEMENTOS */
+/* FUNÇÕES */
 
 const obterelemento = (id) => document.getElementById(id)
+const subtracao = (a, b) => a - b;
 
 
-
-/* FUNÇÃO DE ESCOLHA */
-function Funcaoescolha () {
-    /* FUNÇÃO DE ESCOLHA DA MÁQUINA */
+/* FUNÇÃO DE ESCOLHA DA MÁQUINA */
     function getRandomInt(min, max) {
         min = Math.ceil(min);
         max = Math.floor(max);
-        return Escolhamaquina = Math.floor(Math.random() * (max - min) + min);
+        return escolhamaquina = Math.floor(Math.random() * (max - min) + min);
+        
     }
-    console.log(getRandomInt(1, 100));
+        console.log(getRandomInt(1, 100));
+
+/*LAÇO FOR DENTRO DA FUNÇÃO TENTATIVAS*/ 
+    function tentativas (inicial, final ,razao) {
+        let subtrair = 10
+        for (let t = inicial; t <= final; t++) {
+            subtracao(subtrair, inicial)
+            
+        }
+    }
+ 
+function Funcaoescolha () {
     
-    /*VARIÁVEIS*/ 
-    let escolha = document.getElementById("numero").value;  
-    let t = 10
-    /* IFS*/
-    if (escolha == Escolhamaquina) {
-        obterelemento("vitoria").textContent = "VOCÊ VENCEU!"
+    /* FUNÇÃO DE ESCOLHA */
+    let escolha = document.getElementById("numero").value;
+    
+    /* CHAMADA DA OBTERELEMENTO E DA TENTATIVA*/
+    obterelemento('tentativas').textContent = 'TENTATIVAS RESTANTES: ' + tentativas(1, 10, 1).value
+     
+    /*ESTRUTURAS CONDICIONAIS */
+    if(escolha == escolhamaquina) {
+        obterelemento('vitoria').textContent = 'Parabéns, você venceu!';
+        obterelemento('estima').textContent = ' '
     }
-    else if (escolha =! Escolhamaquina) {
-        obterelemento("tentarmais").textContent = "O número escolhido não corresponde. Tente novamente."
+
+    else if (escolha != escolhamaquina) {
         
-    }
-    else if (t == 0) {
-        obterelemento("derrota").textContent = "Acabou suas tentativas. Você perdeu!"
+        if (escolhamaquina <= 50) {
+            obterelemento('estima').textContent = 'O Número não corresponde. Tente novamente! O número é igual ou menor que 50.'
+        
+        }
+        else if (escolhamaquina => 50) {
+            obterelemento('estima').textContent = 'O Número não corresponde. Tente novamente! O número é igual ou maior que 50.'
+        }    
+    }                     
+
+    else if (subtrair == 0) {
+        obterelemento('Suas tentativas acabaram. Você perdeu.')
     } 
-    /* FOR */
-    while (t <= 10) {
-       obterelemento('continuar').textContent = 'Errou. Deseja continuar?'
-        if (obterelemento('butao1') == true) {
-           t = t - 1
-        }
-        
-        else if (obterelemento('butao1') == true) {
-            break
-        }
-        else {obterelemento("errado").textContent = "A resposta deve ser 'S' ou 'N' e não escrito por inteiro."}
-        
-    }
-    obterelemento('tentativas').textContent = 'Tentativas restantes: ' + t
-}
-
-/* FUNÇÃO DAS TENTATIVAS */
-
-
-
-
-
-
-/* CHAMAMENTO DAS FUNÇÕES */
-
-
-
-
-
-
+    else {'Por favor, digite algum número válido.'}
+    
+}    
+       
 /* NÃO CONSEGUI UTILIZAR ESTE CÓDIGO, CONFORME FOI PASSADO
     const maquina = (x, y) => Math.random(x, y);
     const Escolhamaquina = maquina(0, 100)
