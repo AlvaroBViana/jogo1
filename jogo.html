@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <main>
+        <h1>JOGO DE ADIVINHAÇÃO</h1>
+        <p>O jogo consiste na tentativa de adivinhar qual número o sistema selecionará. Para isso, o jogador (player) terá que preencher o campo abaixo, escolhendo um número de 0 a 100.
+        Caso acerte, o jogo será finalizado com a mensagem de que o jogador venceu. Caso não acerte, a mensagem irá demonstrar que o jogador não acertou e precisa escolher outro número para tentar novamente.</p>
+        <h2>REGRAS:</h2>
+        <ul>
+            <li>O jogo tem o máximo de 10 tentativas.</li>
+            <li>Se ultrapassar as dez tentativas, o jogador perde.</li>
+            <li>O número escolhido pelo jogo é um número entre 0 a 100, e é apenas um em todas as tentativas. Assim, se o jogador acertar, vence.</li>
+            <li>Obviamente não se deve colocar um número superior a 100 ou negativo, bem como palavras.</li>
+        </ul>
+        <p>Boa sorte!</p>
+        <p>---------------------------------------------------------------------------------------------------</p>
+        <input type="number" name="number" id="numero" placeholder="Insira a tentativa">
+        <button type="button" onclick="Funcaoescolha ()">Chutar</button>
+        <p>A mensagem abaixo exibirá a quantidade de tentativas, bem como se o número secreto é menor ou maior. Conforme for mais próximo ou mais distante de acertar.</p>
+        <p id="tentativas">Tentativas restantes:</p>
+        <button type="button" id="butao1" onclick="">Sim</button>
+        <button type="button" id="butao2" onclick="">Não</button>
+        <p id="errado"></p>
+        <p id="vitoria"></p>
+        <p id="derrota"></p>
+        <p id="tentarmais"></p>
+    </main>
+</body>
+<script src="jogo.js"></script>
+</html>
